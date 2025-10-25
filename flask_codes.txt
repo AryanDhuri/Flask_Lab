@@ -1,0 +1,490 @@
+Excellent — you’ve provided ten Flask exercises, but each one contains syntax or structural issues (missing indentation, misplaced decorators, wrong HTML case, etc.).
+
+Below are **fully fixed, clean, and ready-to-run versions** of each example.
+
+---
+
+## ✅ **1. Simple "Hello, World!" App**
+
+**app.py**
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello():
+    return "Hello, World!"
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+---
+
+## ✅ **2. Social Media Links Using Jinja Template**
+
+**app.py**
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/social')
+def social_links():
+    links = {
+        "Facebook": "https://www.facebook.com",
+        "Twitter": "https://www.twitter.com",
+        "Instagram": "https://www.instagram.com",
+        "LinkedIn": "https://www.linkedin.com",
+        "YouTube": "https://www.youtube.com"
+    }
+    return render_template("social.html", links=links)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+**templates/social.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Media Links</title>
+</head>
+<body>
+    <h2>Social Media Links</h2>
+    <ul>
+        {% for name, url in links.items() %}
+            <li><a href="{{ url }}" target="_blank">{{ name }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+```
+
+---
+
+## ✅ **3. Prime Numbers up to N**
+
+**app.py**
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Please add a number to the URL, like /5 or /10"
+
+@app.route('/<int:number>')
+def prime(number):
+    primes = []
+    for i in range(2, number + 1):
+        for n in range(2, int(i ** 0.5) + 1):
+            if i % n == 0:
+                break
+        else:
+            primes.append(str(i))
+    return ", ".join(primes)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+---
+
+## ✅ **4. Fibonacci Numbers up to N**
+
+**app.py**
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Please add a number to the URL, like /5 or /10"
+
+@app.route('/<int:number>')
+def fibonacci(number):
+    fibs = []
+    a, b = 0, 1
+    for _ in range(number):
+        fibs.append(str(a))
+        a, b = b, a + b
+    return f"First {number} Fibonacci numbers: " + ", ".join(fibs)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+---
+
+## ✅ **5. Factorial of a Number**
+
+**app.py**
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Please add a number to the URL, like /5 or /10"
+
+@app.route('/<int:number>')
+def factorial(number):
+    fact = 1
+    for i in range(1, number + 1):
+        fact *= i
+    return f"Factorial of {number} is: {fact}"
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+---
+
+## ✅ **6. Multi-Page Navigation (Home, About, Social)**
+
+**app.py**
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/social')
+def social():
+    return render_template('social.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+**templates/index.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+</head>
+<body>
+<nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/social">Social</a>
+</nav>
+<h1>Hello...</h1>
+<p>This is the Home Page.</p>
+</body>
+</html>
+```
+
+**templates/about.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Page</title>
+</head>
+<body>
+<nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/social">Social</a>
+</nav>
+<h1>About Us</h1>
+<p>This is the About Page.</p>
+</body>
+</html>
+```
+
+**templates/social.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social</title>
+</head>
+<body>
+<nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/social">Social</a>
+</nav>
+<h1>Our Logo:</h1>
+<img src="image_path.jpg" alt="Logo">
+</body>
+</html>
+```
+
+---
+
+## ✅ **7. Contact Form (GET and POST)**
+
+**app.py**
+
+```python
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route('/contact')
+def contact():
+    return render_template('contacts.html')
+
+@app.route('/submit', methods=['POST', 'GET'])
+def submit():
+    if request.method == 'POST':
+        name = request.form.get('username')
+        msg = request.form.get('message')
+    else:
+        name = request.args.get('username')
+        msg = request.args.get('message')
+    return f"<h2>Thanks, {name}!</h2><p>Your message: {msg}</p>"
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+**templates/contacts.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Page</title>
+</head>
+<body>
+    <h1>Contact Us</h1>
+    <form action="/submit" method="POST">
+        <label>Name:</label>
+        <input type="text" name="username" required><br><br>
+        <label>Message:</label>
+        <input type="text" name="message" required><br><br>
+        <button type="submit">Send</button>
+    </form>
+</body>
+</html>
+```
+
+---
+
+## ✅ **8. MySQL Connection (mysql.connector)**
+
+**app.py**
+
+```python
+import mysql.connector
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+db = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="",
+    database="flaskdb"
+)
+cursor = db.cursor(dictionary=True)
+
+@app.route('/users', methods=['GET'])
+def get_users():
+    cursor.execute("SELECT * FROM users")
+    users = cursor.fetchall()
+    return jsonify(users)
+
+@app.route('/createuser', methods=['POST', 'GET'])
+def add_users():
+    if request.method == 'GET':
+        return '''
+        <form method="post">
+            Name: <input type="text" name="name" required><br>
+            Email: <input type="email" name="email" required><br>
+            <input type="submit" value="Register">
+        </form>'''
+    else:
+        name = request.form['name']
+        email = request.form['email']
+        cursor.execute("INSERT INTO users (name, email) VALUES (%s, %s)", (name, email))
+        db.commit()
+        return jsonify({"message": "User added successfully!"})
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+---
+
+## ✅ **9. Flask-MySQLdb Integration**
+
+**app.py**
+
+```python
+from flask import Flask, render_template
+from flask_mysqldb import MySQL
+
+app = Flask(__name__)
+
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_DB'] = 'flaskdb'
+app.config['MYSQL_HOST'] = 'localhost'
+
+mysql = MySQL(app)
+
+@app.route('/users')
+def get_users():
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT * FROM users")
+    rows = cur.fetchall()
+    columns = [desc[0] for desc in cur.description]
+    cur.close()
+    return render_template("users.html", rows=rows, columns=columns)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+**templates/users.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users Table</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h2>Users Table</h2>
+<table>
+    <tr>
+        {% for col in columns %}
+            <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+    {% for row in rows %}
+    <tr>
+        {% for item in row %}
+            <td>{{ item }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+```
+
+---
+
+## ✅ **10. SQLAlchemy ORM Integration**
+
+**app.py**
+
+```python
+from flask import Flask, render_template
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:@localhost/flaskdb'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+class User1(db.Model):
+    __tablename__ = 'user1'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+
+    def __repr__(self):
+        return f"<User1 {self.name}>"
+
+with app.app_context():
+    db.create_all()
+    if not User1.query.first():
+        users = [
+            User1(name="Alice", email="alice@example.com"),
+            User1(name="Bob", email="bob@example.com"),
+            User1(name="Charlie", email="charlie@example.com")
+        ]
+        db.session.add_all(users)
+        db.session.commit()
+
+@app.route("/users")
+def show_users():
+    users = User1.query.all()
+    return render_template("users.html", users=users)
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+**templates/users.html**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users Table</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h2>Users Table</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+```
+
+---
+
+Would you like me to **combine all 10 into a single Flask project** (with organized routes and templates)? That would make it easier to run and test everything in one place.
